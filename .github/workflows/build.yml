@@ -1,0 +1,90 @@
+name: Build and publish proxy rules
+
+on:
+  schedule:
+    - cron: '17 1 * * *'  # 09:17 Asia/Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-proxy-rules
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Test converters and indexes
+        run: python -m unittest discover -s tests -v
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Install geo and verified Mihomo
+        env:
+          MIHOMO_VERSION: v1.19.36
+          MIHOMO_SHA256: fd5dffb1d8b3a9428fc63b42dc31c7620165cb46a76e0fe313eb1d41ef4d0f69
+        run: |
+          set -euo pipefail
+          bin="$RUNNER_TEMP/tools"
+          mkdir -p "$bin"
+          GOBIN="$bin" go install github.com/metacubex/geo/cmd/geo@master
+          cd "$bin"
+          curl -fsSL --retry 4 --retry-all-errors -o mihomo.gz \
+            "https://github.com/MetaCubeX/mihomo/releases/download/$MIHOMO_VERSION/mihomo-linux-amd64-compatible-$MIHOMO_VERSION.gz"
+          echo "$MIHOMO_SHA256  mihomo.gz" | sha256sum --check -
+          gzip -dc mihomo.gz > mihomo
+          chmod +x mihomo
+          ./mihomo -v
+          echo "$bin" >> "$GITHUB_PATH"
+
+      - name: Build both snapshots and verify Geo checksums
+        run: |
+          set -euo pipefail
+          python -m scripts.build --repository "$GITHUB_REPOSITORY"
+          cd build/release-geo
+          sha256sum --check ./*.sha256sum
+
+      - name: Force-push two orphan branches atomically
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          refs=()
+          for branch in release-rules release-geo; do
+            # Each isolated index contains only the files at the root of its snapshot.
+            (
+              cd "build/$branch"
+              test -s README.md
+              export GIT_DIR="$GITHUB_WORKSPACE/.git" GIT_WORK_TREE="$PWD"
+              export GIT_INDEX_FILE="$RUNNER_TEMP/$branch.index"
+              git read-tree --empty
+              git add --force --all -- .
+              tree=$(git write-tree)
+              # No parent argument means each published commit is a new root.
+              git -c user.name='github-actions[bot]' \
+                  -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                  commit-tree "$tree" -m "Build $branch from $GITHUB_SHA" > "$RUNNER_TEMP/$branch.commit"
+            )
+            commit=$(<"$RUNNER_TEMP/$branch.commit")
+            refs+=("$commit:refs/heads/$branch")
+          done
+          git -c 'credential.https://github.com.helper=!gh auth git-credential' \
+            push --atomic --force origin "${refs[@]}"

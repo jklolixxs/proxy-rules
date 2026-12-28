@@ -1,0 +1,14 @@
+{
+  "geosite": [
+    "amazon", "apple", "apple-cn", "bilibili", "bing", "category-ads-all",
+    "category-ai-!cn", "category-games", "cloudflare", "cn", "discord", "disney",
+    "facebook", "geolocation-!cn", "geolocation-cn", "gfw", "github", "google",
+    "google-cn", "instagram", "line", "meta", "microsoft", "netflix", "openai",
+    "paypal", "private", "speedtest", "spotify", "steam", "telegram", "tiktok",
+    "twitter", "whatsapp", "youtube"
+  ],
+  "geoip": [
+    "cloudflare", "cloudfront", "cn", "facebook", "fastly", "google", "hk", "jp",
+    "netflix", "private", "telegram", "tw", "twitter", "us"
+  ]
+}

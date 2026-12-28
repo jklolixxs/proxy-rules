@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+/.venv/
+/build/
+/release-rules/
+/release-geo/
+/tests/.local/
