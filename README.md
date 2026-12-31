@@ -4,17 +4,43 @@
 
 ---
 
+## 下载地址
+
+### 地理数据库
+
+在客户端中订阅时，建议复制 **GitHub Raw** 列的下载链接。jsDelivr 节点可能因缓存或大小限制而延迟更新或下载失败。
+
+| 文件名 | GitHub Raw | jsDelivr | jsDelivr (CF) | SHA-256 |
+| :--- | :---: | :---: | :---: | :---: |
+| `country.mmdb` | [下载](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/country.mmdb) | [下载](https://cdn.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/country.mmdb) | [下载](https://testingcf.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/country.mmdb) | [校验文件](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/country.mmdb.sha256sum) |
+| `country-lite.mmdb` | [下载](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/country-lite.mmdb) | [下载](https://cdn.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/country-lite.mmdb) | [下载](https://testingcf.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/country-lite.mmdb) | [校验文件](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/country-lite.mmdb.sha256sum) |
+| `geoip.dat` | [下载](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/geoip.dat) | [下载](https://cdn.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/geoip.dat) | [下载](https://testingcf.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/geoip.dat) | [校验文件](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/geoip.dat.sha256sum) |
+| `geoip.db` | [下载](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/geoip.db) | [下载](https://cdn.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/geoip.db) | [下载](https://testingcf.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/geoip.db) | [校验文件](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/geoip.db.sha256sum) |
+| `geoip.metadb` | [下载](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/geoip.metadb) | [下载](https://cdn.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/geoip.metadb) | [下载](https://testingcf.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/geoip.metadb) | [校验文件](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/geoip.metadb.sha256sum) |
+| `geoip-lite.dat` | [下载](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/geoip-lite.dat) | [下载](https://cdn.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/geoip-lite.dat) | [下载](https://testingcf.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/geoip-lite.dat) | [校验文件](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/geoip-lite.dat.sha256sum) |
+| `geoip-lite.metadb` | [下载](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/geoip-lite.metadb) | [下载](https://cdn.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/geoip-lite.metadb) | [下载](https://testingcf.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/geoip-lite.metadb) | [校验文件](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/geoip-lite.metadb.sha256sum) |
+| `geosite.dat` | [下载](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/geosite.dat) | [下载 (Fastly)](https://fastly.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/geosite.dat) | — | [校验文件](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/geosite.dat.sha256sum) |
+| `geosite.db` | [下载](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/geosite.db) | [下载](https://cdn.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/geosite.db) | [下载](https://testingcf.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/geosite.db) | [校验文件](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/geosite.db.sha256sum) |
+| `geosite-lite.dat` | [下载](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/geosite-lite.dat) | [下载](https://cdn.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/geosite-lite.dat) | [下载](https://testingcf.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/geosite-lite.dat) | [校验文件](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/geosite-lite.dat.sha256sum) |
+| `GeoLite2-ASN.mmdb` | [下载](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/GeoLite2-ASN.mmdb) | [下载](https://cdn.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/GeoLite2-ASN.mmdb) | [下载](https://testingcf.jsdelivr.net/gh/jklolixxs/proxy-rules@release-geo/GeoLite2-ASN.mmdb) | [校验文件](https://raw.githubusercontent.com/jklolixxs/proxy-rules/release-geo/GeoLite2-ASN.mmdb.sha256sum) |
+
+### 分类规则集
+
+[查看完整规则索引](https://github.com/jklolixxs/proxy-rules/tree/release-rules#readme)，按分类和格式下载，或直接打开对应客户端的目录。
+
+- **Mihomo**：[domain](https://github.com/jklolixxs/proxy-rules/tree/release-rules/mihomo/domain) 和 [ipcidr](https://github.com/jklolixxs/proxy-rules/tree/release-rules/mihomo/ipcidr)（`.mrs`、`.yaml`、`.txt`）、[classical](https://github.com/jklolixxs/proxy-rules/tree/release-rules/mihomo/classical)（`.yaml`）
+- **Surge**：[DOMAIN-SET](https://github.com/jklolixxs/proxy-rules/tree/release-rules/surge/domain) 和 [RULE-SET](https://github.com/jklolixxs/proxy-rules/tree/release-rules/surge/ruleset)（`.list`）
+- **Loon**：[RULE-SET](https://github.com/jklolixxs/proxy-rules/tree/release-rules/loon/ruleset)（`.list`）
+
+---
+
 ## 分支架构
 
-本仓库采用 3 分支分离发布，避免源码与构建产物混杂：
-
-| 分支 | 说明 | 主要内容 |
-| :--- | :--- | :--- |
-| `main` | 源码分支 | 构建脚本、配置文件与 GitHub Actions 工作流 |
-| `release-rules` | 客户端规则集分支 | **Mihomo**（二进制 `.mrs`、`.yaml`、`.txt`）、**Surge**（`DOMAIN-SET` 与 `RULE-SET` `.list`）、**Loon**（`.list`）规则；分支根目录附完整规则索引表 |
-| `release-geo` | 地理数据库分支 | `geoip.dat`、`geosite.dat`、`geoip.metadb`、`country.mmdb`、`geoip-lite.dat`、`geosite-lite.dat`、`geoip-lite.metadb`、`country-lite.mmdb`、`geoip.db`、`geosite.db`、`GeoLite2-ASN.mmdb` 及对应 `.sha256sum` 校验文件 |
-
-> **提示**：建议在客户端中优先订阅 `release-rules` 分支的规则集与 `release-geo` 分支的地理数据库；完整规则清单与文件名请参阅 `release-rules` 分支根目录的索引表。
+| 分支 | 主要内容 |
+| :--- | :--- |
+| [`main`](https://github.com/jklolixxs/proxy-rules/tree/main) | 源码、构建脚本、配置文件与 GitHub Actions 工作流 |
+| [`release-rules`](https://github.com/jklolixxs/proxy-rules/tree/release-rules) | Mihomo、Surge 和 Loon 规则集及完整规则索引 |
+| [`release-geo`](https://github.com/jklolixxs/proxy-rules/tree/release-geo) | 地理数据库及同名 `.sha256sum` 校验文件 |
 
 ---
 
